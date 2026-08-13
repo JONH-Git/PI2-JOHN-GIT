@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html lang="PT-BR">
+
+<head>
+    <title>#{get 'title' /}</title>
+    <meta charset="${_response_encoding}">
+    <link rel="stylesheet" media="screen" href="@{'/public/stylesheets/main.css'}">
+    #{get 'moreStyles' /}
+    <link rel="shortcut icon" type="image/png" href="@{'/public/images/favicon.png'}">
+</head>
+
+<body>
+
+
+    #{if flash.success}
+       <h2 class="success">${flash.success}</h2>
+    #{/if}
+
+    #{if flash.error}
+       <h2 class="error">${flash.error}</h2>
+    #{/if}
+
+    <a href="@{Alunos.form}">Formulário de alunos</a><br>
+    <a href="@{Alunos.listar}">Listagem de alunos</a><br>
+    <a href="@{Turmas.form}">Formulário de turmas</a><br>
+    <a href="@{Turmas.listar}">Listagem de turmas</a><br>
+
+
+    #{doLayout /}
+
+    <script src="@{'/public/javascripts/jquery-1.6.4.min.js'}" type="text/javascript"
+        charset="${_response_encoding}"></script>
+    #{get 'moreScripts' /}
+</body>
+
+</html>

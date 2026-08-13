@@ -1,0 +1,15 @@
+#{extends 'main.html' /}
+#{set title:'Formulário de turmas' /}
+
+
+<form action="@{Turmas.salvar}" method="post">
+
+    <h2>Cadastro turma</h2> <br> <br>
+
+    <input type="hidden" name="turma.id">
+
+    <label>Nome</label>
+    <input type="text" name="turma.nome"><br>
+
+    <button type="submit">Enviar</button>
+</form>

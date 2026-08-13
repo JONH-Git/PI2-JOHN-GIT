@@ -1,0 +1,54 @@
+#{extends 'main.html' /}
+#{set title:'Listagem de alunos' /}
+
+<br><br>
+
+<form action="@{Alunos.listar}" method="get">
+
+    <label>Filtrar</label>
+    <input type="text" name="termo">
+
+</form>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Matricula</th>
+        <th>Tem capacitação</th>
+        <th>Turma</th>
+
+        <th>Editar</th>
+        <th>Remover</th>
+
+    </tr>
+
+
+    #{list items: lista, as: 'aluno'}
+
+    <tr>
+
+        <td>${aluno.nome}</td>
+        <td>${aluno.email}</td>
+        <td>${aluno.matricula}</td>
+        <td>${aluno.capacitacao}</td>
+        <td>${aluno.turma?.nome}</td>
+
+        <td>
+            <a href="@{alunos.editar(aluno.id)}">Editar</a>
+        </td>
+
+        <td>
+            <a href="@{alunos.remover(aluno.id)}">Remover</a>
+        </td>
+
+
+    </tr>
+
+    #{/list}
+
+</table>

@@ -1,0 +1,27 @@
+#{extends 'main.html' /}
+#{set title:'Formulário de alunos' /}
+
+
+<form action="@{Alunos.salvar}" method="post">
+
+    <h2>Cadastro aluno</h2> <br> <br>
+
+    <input type="hidden" name="aluno.id" value="${aluno?.id}">
+
+    <label>Nome</label>
+    <input type="text" name="aluno.nome" value="${aluno?.nome}"><br>
+
+    <label>Email</label>
+    <input type="email" name="aluno.email" value="${aluno?.email}"><br>
+
+    <label>Matricula</label>
+    <input type="number" name="aluno.matricula" value="${aluno?.matricula}"><br><br>
+
+    <select name="aluno.turma.id">
+        #{list items: turmas, as: "turma"}
+        <option value="${turma.id}">${turma.nome}</option>
+        #{/list}
+    </select><br><br>
+
+    <button type="submit">Enviar</button>
+</form>

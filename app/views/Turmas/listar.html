@@ -1,0 +1,31 @@
+#{extends 'main.html' /}
+#{set title:'Listagem de turmas' /}
+
+<br><br>
+
+<table>
+
+    <tr>
+
+        <th>Nome</th>
+        <th>Remover</th>
+
+    </tr>
+
+
+    #{list items: lista, as: 'turma'}
+
+    <tr>
+
+        <td>${turma.nome}</td>
+
+        <td>
+            <a href="@{turmas.remover(turma.id)}">Remover</a>
+        </td>
+
+
+    </tr>
+
+    #{/list}
+
+</table>
